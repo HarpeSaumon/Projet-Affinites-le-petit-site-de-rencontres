@@ -1,0 +1,20 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Étudiants – {{ parent() }}{% endblock %}
+
+{% block body %}
+    <section class="page-content">
+        <h1>Étudiants</h1>
+        <div class="card-grid">
+            {% for etudiant in etudiants %}
+                <article class="content-panel">
+                    <h2>{{ etudiant.nom_complet }}</h2>
+                    <p><strong>Sujet :</strong> {{ etudiant.sujet }}</p>
+                    <p><strong>Tuteur :</strong> <a href="{{ path('tuteur_show', {id: etudiant.tuteur_id}) }}">{{ etudiant.tuteur }}</a></p>
+                </article>
+            {% else %}
+                <p class="empty-state">Aucun étudiant.</p>
+            {% endfor %}
+        </div>
+    </section>
+{% endblock %}

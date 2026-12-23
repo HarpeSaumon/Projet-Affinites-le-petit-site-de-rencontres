@@ -1,29 +1,21 @@
 <?php
-// src/Controller/MainController.php
 namespace App\Controller;
-use Symfony\Component\HttpFoundation\Request; 
+
+use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
-class MainController
+
+class MainController extends AbstractController
 {
-    #[Route('/maincontroller')]
-    public function index(): Response
+    #[Route('/bonjour/{nom}', name: 'bonjour', defaults: ['nom' => 'Inconnu'], methods: ['GET'])]
+    public function indexbis(string $nom): Response
     {
-        return new Response(
-        '<html><body>Votre première page</body></html>'
-        );
-}
-    #[Route('/bonjour/{nom}',  defaults: ['nom' =>'Inconnu'], requirements:
-        ['nom' => '[A-Za-z]+'], methods : [ 'GET' ])]
-    public function indexbis($nom): Response{
-        return new Response(
-            '<html><body>Bonjour ' . $nom . '</body></html>'
-        );
+        return $this->render('main/bonjour.html.twig', ['nom' => $nom]);
     }
 
-    public function indexter($nombre): Response{
-        return new Response(
-            '<html><body>Calcul: ' . $nombre . '</body></html>'
-        );
+    // Cette ancienne route du TP reste fonctionnelle et utilise désormais le layout Twig.
+    public function indexter(int $nombre): Response
+    {
+        return $this->render('main/calcul.html.twig', ['nombre' => $nombre]);
     }
 }

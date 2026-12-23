@@ -1,0 +1,6 @@
+<article class="page-content">
+    <h2>{{ profil.pseudo }}</h2>
+    <p>Âge : {{ profil.age }} ans</p>
+    <p>Ville : {{ profil.ville }}</p>
+    <a href="{{ path('profil_show', {id: profil.id}) }}">Voir</a>
+</article>

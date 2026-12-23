@@ -1,0 +1,9 @@
+{% macro badge(texte, variante = 'info') %}
+    <span class="badge badge-{{ variante }}">{{ texte }}</span>
+{% endmacro %}
+
+{% macro competences(codes, libelles) %}
+    {% for code in codes %}
+        <span class="badge badge-info">{{ libelles[code]|default(code) }}</span>
+    {% endfor %}
+{% endmacro %}

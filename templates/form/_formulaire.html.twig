@@ -1,0 +1,56 @@
+<form action="{{ path('tuteur_enregistrer') }}" method="post">
+    <label for="nom">Nom</label>
+    <input id="nom" type="text" name="nom" required value="{{ valeurs.nom|default('') }}">
+
+    <label for="prenom">Prénom</label>
+    <input id="prenom" type="text" name="prenom" required value="{{ valeurs.prenom|default('') }}">
+
+    <label for="email">Email</label>
+    <input id="email" type="email" name="email" required value="{{ valeurs.email|default('') }}">
+
+    <fieldset>
+        <legend>Civilité</legend>
+        {% for code, libelle in civilites %}
+            <label class="inline-choice" for="civilite-{{ loop.index }}">
+                <input id="civilite-{{ loop.index }}" type="radio" name="civilite" value="{{ code }}" {{ valeurs.civilite|default('') == code ? 'checked' : '' }}>
+                {{ libelle }}
+            </label>
+        {% endfor %}
+    </fieldset>
+
+    <label for="secteur">Secteur d'activité de l'entreprise</label>
+    <select id="secteur" name="secteur" required>
+        <option value="">Sélectionnez un secteur</option>
+        {% for code, libelle in secteurs %}
+            <option value="{{ code }}" {{ valeurs.secteur|default('') == code ? 'selected' : '' }}>{{ libelle }}</option>
+        {% endfor %}
+    </select>
+
+    <fieldset>
+        <legend>Domaines de compétence</legend>
+        {% for code, libelle in competences %}
+            <label class="inline-choice" for="competence-{{ code }}">
+                <input id="competence-{{ code }}" type="checkbox" name="competences[]" value="{{ code }}" {{ code in valeurs.competences|default([]) ? 'checked' : '' }}>
+                {{ libelle }}
+            </label>
+        {% endfor %}
+    </fieldset>
+
+    <label for="langues">Langues parlées (sélection multiple)</label>
+    <select id="langues" name="langues[]" multiple size="5">
+        {% for code, libelle in langues %}
+            <option value="{{ code }}" {{ code in valeurs.langues|default([]) ? 'selected' : '' }}>{{ libelle }}</option>
+        {% endfor %}
+    </select>
+
+    <label for="nb-stagiaires">Nombre maximum de stagiaires</label>
+    <input id="nb-stagiaires" type="number" name="nb_stagiaires" min="1" max="5" required value="{{ valeurs.nb_stagiaires|default('') }}">
+
+    <label for="date-debut">Disponible à partir du</label>
+    <input id="date-debut" type="date" name="date_debut_stagiaire" value="{{ valeurs.date_debut_stagiaire|default('') }}">
+
+    <label for="commentaire">Commentaire</label>
+    <textarea id="commentaire" name="commentaire">{{ valeurs.commentaire|default('') }}</textarea>
+
+    <button type="submit">Enregistrer</button>
+</form>

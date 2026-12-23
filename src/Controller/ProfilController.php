@@ -1,0 +1,190 @@
+<?php
+
+namespace App\Controller;
+
+use App\Entity\Profil;
+use App\Repository\ProfilRepository;
+use Doctrine\ORM\EntityManagerInterface;
+use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Routing\Attribute\Route;
+
+class ProfilController extends AbstractController
+{
+    #[Route('/profils', name: 'profil_index', methods: ['GET'])]
+    public function index(Request $request, ProfilRepository $repo): Response
+    {
+        $criteres = [
+            'ville' => trim($request->query->getString('ville')),
+            'pseudo' => trim($request->query->getString('pseudo')),
+        ];
+
+        return $this->render('profil/index.html.twig', [
+            'profils' => $repo->rechercher($criteres['ville'], $criteres['pseudo']),
+            'criteres' => $criteres,
+        ]);
+    }
+
+    #[Route('/profils/nouveau', name: 'profil_nouveau', methods: ['GET', 'POST'])]
+    public function nouveau(Request $request, ProfilRepository $repo, EntityManagerInterface $em): Response
+    {
+        $valeurs = [];
+        $erreurs = [];
+
+        if ($request->isMethod('POST')) {
+            if (!$this->isCsrfTokenValid('profil_nouveau', $request->request->getString('_token'))) {
+                throw $this->createAccessDeniedException('Jeton CSRF invalide');
+            }
+
+            $valeurs = $this->recupererValeurs($request);
+            [$dateNaissance, $erreurs] = $this->valider($valeurs, $repo);
+
+            if ($erreurs === []) {
+                $profil = (new Profil())
+                    ->setPseudo($valeurs['pseudo'])
+                    ->setDateNaissance($dateNaissance)
+                    ->setVille($valeurs['ville'])
+                    ->setDescription($valeurs['description']);
+
+                $em->persist($profil);
+                $em->flush();
+
+                $this->addFlash('success', 'Le profil a été créé.');
+
+                return $this->redirectToRoute('profil_show', ['id' => $profil->getId()]);
+            }
+        }
+
+        return $this->renderFormulaire('Nouveau profil', $valeurs, $erreurs, 'profil_nouveau', [], 'profil_nouveau');
+    }
+
+    #[Route('/profils/{id<\d+>}', name: 'profil_show', methods: ['GET'])]
+    public function show(int $id, ProfilRepository $repo): Response
+    {
+        $profil = $repo->find($id);
+
+        if (!$profil instanceof Profil) {
+            throw $this->createNotFoundException('Profil introuvable.');
+        }
+
+        return $this->render('profil/show.html.twig', [
+            'profil' => $profil,
+        ]);
+    }
+
+    #[Route('/profils/{id<\d+>}/modifier', name: 'profil_modifier', methods: ['GET', 'POST'])]
+    public function modifier(int $id, Request $request, ProfilRepository $repo, EntityManagerInterface $em): Response
+    {
+        $profil = $repo->find($id);
+
+        if (!$profil instanceof Profil) {
+            throw $this->createNotFoundException('Profil introuvable.');
+        }
+
+        $tokenId = 'profil_modifier_' . $id;
+
+        if ($request->isMethod('POST')) {
+            if (!$this->isCsrfTokenValid($tokenId, $request->request->getString('_token'))) {
+                throw $this->createAccessDeniedException('Jeton CSRF invalide');
+            }
+
+            $valeurs = $this->recupererValeurs($request);
+            [$dateNaissance, $erreurs] = $this->valider($valeurs, $repo, $profil);
+
+            if ($erreurs === []) {
+                $profil
+                    ->setPseudo($valeurs['pseudo'])
+                    ->setDateNaissance($dateNaissance)
+                    ->setVille($valeurs['ville'])
+                    ->setDescription($valeurs['description']);
+
+                $em->flush();
+
+                $this->addFlash('success', 'Le profil a été modifié.');
+
+                return $this->redirectToRoute('profil_show', ['id' => $profil->getId()]);
+            }
+        } else {
+            $valeurs = [
+                'pseudo' => $profil->getPseudo(),
+                'dateNaissance' => $profil->getDateNaissance()?->format('Y-m-d'),
+                'ville' => $profil->getVille(),
+                'description' => $profil->getDescription(),
+            ];
+            $erreurs = [];
+        }
+
+        return $this->renderFormulaire('Modifier le profil', $valeurs, $erreurs, 'profil_modifier', ['id' => $id], $tokenId);
+    }
+
+    /** @return array{pseudo: string, dateNaissance: string, ville: string, description: string} */
+    private function recupererValeurs(Request $request): array
+    {
+        return [
+            'pseudo' => trim($request->request->getString('pseudo')),
+            'dateNaissance' => trim($request->request->getString('dateNaissance')),
+            'ville' => trim($request->request->getString('ville')),
+            'description' => trim($request->request->getString('description')),
+        ];
+    }
+
+    /** @return array{0: ?\DateTimeImmutable, 1: list<string>} */
+    private function valider(array $valeurs, ProfilRepository $repo, ?Profil $profilEnCours = null): array
+    {
+        $erreurs = [];
+        $dateNaissance = null;
+
+        if ($valeurs['pseudo'] === '') {
+            $erreurs[] = 'Le pseudo est obligatoire.';
+        } elseif (strlen($valeurs['pseudo']) > 50) {
+            $erreurs[] = 'Le pseudo ne peut pas dépasser 50 caractères.';
+        }
+
+        if ($valeurs['ville'] === '') {
+            $erreurs[] = 'La ville est obligatoire.';
+        } elseif (strlen($valeurs['ville']) > 100) {
+            $erreurs[] = 'La ville ne peut pas dépasser 100 caractères.';
+        }
+
+        if ($valeurs['description'] === '') {
+            $erreurs[] = 'La présentation est obligatoire.';
+        }
+
+        $dateNaissance = \DateTimeImmutable::createFromFormat('!Y-m-d', $valeurs['dateNaissance']);
+        $erreursDate = \DateTimeImmutable::getLastErrors();
+        if (
+            !$dateNaissance
+            || ($erreursDate !== false && ($erreursDate['warning_count'] > 0 || $erreursDate['error_count'] > 0))
+            || $dateNaissance->format('Y-m-d') !== $valeurs['dateNaissance']
+        ) {
+            $erreurs[] = 'La date de naissance est invalide.';
+            $dateNaissance = null;
+        } elseif ($dateNaissance > new \DateTimeImmutable('today')) {
+            $erreurs[] = 'La date de naissance ne peut pas être dans le futur.';
+        } elseif ($dateNaissance > (new \DateTimeImmutable('today'))->modify('-18 years')) {
+            $erreurs[] = 'Le profil doit être majeur.';
+        }
+
+        if ($valeurs['pseudo'] !== '') {
+            $profilAvecCePseudo = $repo->findOneBy(['pseudo' => $valeurs['pseudo']]);
+            if ($profilAvecCePseudo instanceof Profil && $profilAvecCePseudo !== $profilEnCours) {
+                $erreurs[] = 'Ce pseudo est déjà utilisé.';
+            }
+        }
+
+        return [$dateNaissance, $erreurs];
+    }
+
+    private function renderFormulaire(string $titre, array $valeurs, array $erreurs, string $action, array $parametres, string $tokenId): Response
+    {
+        return $this->render('profil/formulaire.html.twig', [
+            'titre' => $titre,
+            'valeurs' => $valeurs,
+            'erreurs' => $erreurs,
+            'action' => $action,
+            'parametres' => $parametres,
+            'token_id' => $tokenId,
+        ]);
+    }
+}

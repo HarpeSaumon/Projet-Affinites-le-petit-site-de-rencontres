@@ -1,0 +1,37 @@
+{% extends 'base.html.twig' %}
+{% import 'macros/ui.html.twig' as ui %}
+
+{% block title %}Sujets de stage – {{ parent() }}{% endblock %}
+
+{% block body %}
+    <section class="page-content">
+        <h1>Sujets de stage</h1>
+        <form class="filter-form" method="get" action="{{ path('sujet_index') }}">
+            <label for="entreprise">Entreprise</label>
+            <select name="entreprise" id="entreprise">
+                <option value="" {{ filtreEntreprise == '' ? 'selected' : '' }}>Toutes</option>
+                {% for entreprise in entreprises %}
+                    <option value="{{ entreprise }}" {{ entreprise == filtreEntreprise ? 'selected' : '' }}>{{ entreprise }}</option>
+                {% endfor %}
+            </select>
+            <button type="submit">Filtrer</button>
+        </form>
+
+        <div class="card-grid">
+            {% for sujet in sujets|sort((a, b) => a.sujet <=> b.sujet) %}
+                <article class="content-panel subject-card">
+                    {{ ui.badge(sujet.sujet, 'info') }}
+                    <p><strong>Étudiant :</strong> {{ sujet.etudiant }}</p>
+                    <p><strong>Tuteur :</strong> <a href="{{ path('tuteur_show', {id: sujet.tuteur_id}) }}">{{ sujet.tuteur }}</a></p>
+                    <p><strong>Entreprise :</strong> {{ sujet.entreprise }}</p>
+                </article>
+            {% else %}
+                <p class="empty-state">Aucun sujet pour cette entreprise.</p>
+            {% endfor %}
+        </div>
+
+        {% if sujets|length > 0 %}
+            <p class="table-count">{{ sujets|length }} sujet{{ sujets|length > 1 ? 's' : '' }}</p>
+        {% endif %}
+    </section>
+{% endblock %}
