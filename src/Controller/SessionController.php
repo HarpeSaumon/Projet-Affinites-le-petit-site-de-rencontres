@@ -15,14 +15,29 @@ class SessionController extends AbstractController
         return $this->render('demo/connexion.html.twig', ['profils' => $profils]);
     }
     #[Route('/demo/connexion/{id<\d+>}', name: 'demo_choisir', methods: ['POST'])]
-    public function choisir(): Response
+    public function choisir(int $id, Request $request, ProfilRepository $repo): Response
     {
-
+        if (!$this->isCsrfTokenValid('demo_choisir', $request->request->get('_token'))) {
+        throw $this->createAccessDeniedException('Jeton CSRF invalide');
+        }
+        $profil = $repo->find($id);
+        if (!$profil || !$profil->isActif()) {
+        throw $this->createNotFoundException('Profil introuvable');
+        }
+        $session = $request->getSession();
+        $session->set('profil_id', $profil->getId());
+        $session->set('profil_pseudo', $profil->getPseudo());
+        $this->addFlash('success', 'Vous naviguez en tant que ' . $profil->getPseudo() . '.');
+        return $this->redirectToRoute('profil_index');
     }
 
     #[Route('/demo/deconnexion', name: 'demo_deconnexion', methods: ['POST'])]
-    public function deconnexion(): Response
+    public function deconnexion(Request $request): Response
     {
-        // retirer le profil de la session
+        $session = $request->getSession();
+        $session->remove('profil_id');
+        $session->remove('profil_pseudo');
+        $this->addFlash('success', 'Vous êtes déconnecté.');
+        return $this->redirectToRoute('demo_connexion');
     }
 }
