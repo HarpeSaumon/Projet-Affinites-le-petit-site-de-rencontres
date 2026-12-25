@@ -34,6 +34,9 @@ class SessionController extends AbstractController
     #[Route('/demo/deconnexion', name: 'demo_deconnexion', methods: ['POST'])]
     public function deconnexion(Request $request): Response
     {
+        if (!$this->isCsrfTokenValid('demo_deconnexion', $request->request->get('_token'))) {
+            throw $this->createAccessDeniedException('Jeton CSRF invalide');
+        }
         $session = $request->getSession();
         $session->remove('profil_id');
         $session->remove('profil_pseudo');
