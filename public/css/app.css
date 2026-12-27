@@ -370,3 +370,229 @@ body > main > h1 {
 @media (max-width: 700px) { .filter-form { align-items: stretch; flex-direction: column; } .tuteurs-table { min-width: 52rem; } }
 
 .initiales { color: var(--violet-700); font-size: .85em; }
+
+/* --------------------------------------------------------------------------
+   Affinités : navigation de démonstration, profils et formulaires
+   -------------------------------------------------------------------------- */
+
+main {
+    width: min(100%, 70rem);
+    margin: 0 auto;
+}
+
+.site-header {
+    width: min(100%, 64rem);
+    margin: 0 auto 2rem;
+}
+
+.session-bar {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.65rem;
+    min-height: 3.25rem;
+    margin: 0 0 0.75rem;
+    padding: 0.45rem 0.75rem;
+    border: 1px solid var(--line);
+    border-radius: 0.9rem;
+    background: rgb(255 255 255 / 82%);
+    box-shadow: 0 0.35rem 1rem rgb(51 28 82 / 8%);
+}
+
+.session-status {
+    color: var(--violet-950);
+    font-size: 0.95rem;
+}
+
+.session-choice {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.35rem;
+    padding: 0.45rem 0.95rem;
+    border-radius: 999px;
+    color: var(--white);
+    background: var(--violet-700);
+    box-shadow: 0 0.35rem 0.85rem rgb(97 51 160 / 22%);
+    font-size: 0.9rem;
+    text-decoration: none;
+}
+
+.session-choice:hover {
+    color: var(--white);
+    background: var(--violet-800);
+}
+
+/* Le formulaire de déconnexion est volontairement compact dans le layout. */
+.session-form {
+    display: inline-flex;
+    width: auto;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.session-form button {
+    min-height: 2.35rem;
+    margin: 0;
+    padding: 0.45rem 0.9rem;
+    border-radius: 999px;
+    font-size: 0.9rem;
+}
+
+.main-navbar {
+    width: 100%;
+    margin: 0;
+    background: linear-gradient(135deg, var(--violet-800), var(--violet-700));
+}
+
+.main-navbar .navbar-brand,
+.main-navbar .navbar-links a {
+    color: var(--white);
+}
+
+.page-content {
+    width: min(100%, 64rem);
+    margin: 0 auto;
+}
+
+.page-content > h1 {
+    margin: 0 0 1.4rem;
+}
+
+/* Cartes de profils : liste, fiche et choix du profil courant. */
+.page-content > article,
+.page-content > article.page-content {
+    position: relative;
+    width: 100%;
+    margin: 1rem 0;
+    padding: 1.25rem;
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+    background: rgb(255 255 255 / 92%);
+    box-shadow: 0 0.7rem 1.8rem rgb(51 28 82 / 8%);
+}
+
+.page-content > article h2,
+.page-content > article.page-content h2 {
+    margin: 0 0 0.3rem;
+    color: var(--violet-950);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.45rem;
+}
+
+.page-content > article p,
+.page-content > article.page-content p {
+    margin: 0.25rem 0;
+    color: var(--muted);
+}
+
+.page-content > article > a,
+.page-content > article.page-content > a {
+    display: inline-block;
+    margin-top: 0.8rem;
+}
+
+/* Les formulaires de recherche restent compacts, à l'inverse des formulaires d'édition. */
+.page-content > form[method="get"] {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) auto;
+    align-items: end;
+    gap: 0.85rem;
+    width: 100%;
+    margin: 1.25rem 0 1.5rem;
+    padding: 1rem;
+    border-radius: 1rem;
+    background: rgb(255 255 255 / 82%);
+    box-shadow: 0 0.6rem 1.4rem rgb(51 28 82 / 7%);
+}
+
+.page-content > form[method="get"] label {
+    display: grid;
+    gap: 0.35rem;
+    margin: 0;
+}
+
+.page-content > form[method="get"] input {
+    width: 100%;
+}
+
+.page-content > form[method="get"] button {
+    min-height: 2.8rem;
+    margin: 0;
+}
+
+/* Création et modification d'un profil. */
+.page-content > form[method="post"] {
+    width: min(100%, 44rem);
+    margin: 1.25rem 0;
+}
+
+.page-content > form[method="post"] label {
+    display: grid;
+    gap: 0.35rem;
+    margin: 1rem 0;
+}
+
+.page-content > form[method="post"] label:first-of-type {
+    margin-top: 0;
+}
+
+.page-content > form[method="post"] input,
+.page-content > form[method="post"] textarea {
+    width: 100%;
+}
+
+/* Le formulaire « Utiliser ce profil » reste un bouton de carte discret. */
+.page-content > article form {
+    width: auto;
+    margin: 1rem 0 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.page-content > article form button {
+    min-height: 2.6rem;
+    margin: 0;
+    padding: 0.55rem 1rem;
+}
+
+.flash {
+    width: min(100%, 64rem);
+}
+
+@media (max-width: 700px) {
+    body {
+        padding: 1.25rem 0.85rem;
+    }
+
+    .main-navbar {
+        margin-bottom: 1.25rem;
+    }
+
+    .session-bar {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .session-choice,
+    .session-form,
+    .session-form button {
+        width: 100%;
+    }
+
+    .page-content > form[method="get"] {
+        grid-template-columns: 1fr;
+        align-items: stretch;
+    }
+
+    .page-content > form[method="get"] button {
+        width: 100%;
+    }
+}

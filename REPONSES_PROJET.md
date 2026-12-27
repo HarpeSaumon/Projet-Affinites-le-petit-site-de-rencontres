@@ -1,0 +1,86 @@
+# Réponses - Projet Symfony Affinités
+
+Ce fichier rassemble les réponses aux questions de réflexion du sujet.
+
+## Partie 1 - Le profil courant
+
+### Question 5
+
+**Pourquoi conserver l'identifiant en session plutôt que l'objet `Profil` lui-même ? Pourquoi relire le profil en base à chaque requête ?**
+
+Conserver l'identifiant en session permet de fiabiliser le tout parce que l'identifiant ne peut pas changer alors que le profil peut etre modifié et il faudrait donc mettre a jour a chaque fois, et ca pourrait parfois causer des problèmes car si ce n'est pas mis a jour, la session peut stocker une ancienne version du profil. Ensuite, relire le profil en base a chaque requete permet de le mettre a jour si jamais des modifications ont été apportées.
+
+### Question 6
+
+**Pourquoi les routes qui modifient la session sont-elles en POST avec un jeton CSRF, alors qu'elles n'écrivent rien en base ?**
+
+Les routes qui modifient la session sont en POST avec un jeton CSRF
+alors qu'elles n'ecrivent rien pour éviter qu'une modification non  demandée de cet état par un autre site (attaque CSRF) peut compromettre la sécurité ou l'expérience du user.
+
+## Partie 2 - Envoyer un cœur
+
+### Question 2
+
+**Quel est le type PHP de la propriété `$emetteur` : un entier ou un objet ?**
+
+> Écris ta réponse ici.
+
+### Question 6
+
+**Que deviennent les propriétés `emetteur` et `destinataire` dans la table `coeur` ? Que se passe-t-il pour les cœurs d'un profil supprimé ?**
+
+> Écris ta réponse ici.
+
+### Question 10
+
+**Que compare Doctrine lorsque `findOneBy()` reçoit des objets `Profil` pour une relation ?**
+
+> Écris ta réponse ici.
+
+### Question 11
+
+**Pourquoi l'envoi d'un cœur ne doit-il jamais passer par un simple lien GET ?**
+
+> Écris ta réponse ici.
+
+## Partie 3 - Mes cœurs et mes matchs
+
+### Question 3
+
+**Que représentent `c` et `r` dans la requête ? Pourquoi la condition de jointure inverse-t-elle émetteur et destinataire ?**
+
+> Écris ta réponse ici.
+
+### Question 8
+
+**Pourquoi faut-il vérifier côté serveur que le cœur appartient au profil courant, même si le bouton n'apparaît que pour ses propres cœurs ?**
+
+> Écris ta réponse ici.
+
+## Partie 4 - Découvrir des profils
+
+### Question 4
+
+**Pourquoi la liste d'exclusion n'est-elle jamais vide et en quoi cela est-il utile avec `NOT IN` ?**
+
+> Écris ta réponse ici.
+
+### Question 5
+
+**Pourquoi ne peut-on pas écrire `p.age` dans la requête alors que `profil.age` fonctionne dans Twig ?**
+
+> Écris ta réponse ici.
+
+## Partie 5 - Finitions Twig et statistiques
+
+### Question 4
+
+**Pourquoi peut-on écrire `ligne.ville` dans Twig alors que les résultats sont des tableaux et non des objets ?**
+
+> Écris ta réponse ici.
+
+## Question finale
+
+**Quel problème pose la duplication de `profilCourant()` dans plusieurs contrôleurs ? Comment un service pourrait-il aider ?**
+
+> Écris ta réponse ici.
