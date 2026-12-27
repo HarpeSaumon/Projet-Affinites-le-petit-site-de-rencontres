@@ -49,7 +49,13 @@ Parce que ca modifie la bd, ca ajt une ligne dans la table coeur. Si c'était un
 
 **Que représentent `c` et `r` dans la requête ? Pourquoi la condition de jointure inverse-t-elle émetteur et destinataire ?**
 
-> Écris ta réponse ici.
+c et r sont deux alias de l’entité Coeur. c c'est un cœur envoyé par le profil courant et r représente (peut etre) cœur envoyé en retour. La condition inverse l’émetteur et le destinataire pour vérifier que le destinataire de c a également envoyé un cœur à son émetteur (pour voir s'il y a un match)
+
+### Question 4
+
+**Combien de requêtes la page « Mes cœurs » exécute-t-elle d'après la barre de débogage Symfony ?**
+
+Apres le test, la page « Mes cœurs » a exécuté 5 requêtes SQL. Ce nombre peut varier selon les données affichées.
 
 ### Question 8
 
