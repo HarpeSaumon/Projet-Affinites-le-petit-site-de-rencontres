@@ -41,7 +41,7 @@ findOneBy() compare les id des objets Profil avec les colonnes emetteur_id et de
 
 **Pourquoi l'envoi d'un cœur ne doit-il jamais passer par un simple lien GET ?**
 
-> Écris ta réponse ici.
+Parce que ca modifie la bd, ca ajt une ligne dans la table coeur. Si c'était un get, un coeur pourrait etre envoyé sans que le user ai vraiment voulu le faire (pourrait etre déclenchée automatiquement) alors qu'avec un post + jeton csrf, on est surs que c'est le user qui voulait.
 
 ## Partie 3 - Mes cœurs et mes matchs
 
