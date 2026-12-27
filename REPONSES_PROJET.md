@@ -23,13 +23,13 @@ alors qu'elles n'ecrivent rien pour éviter qu'une modification non  demandée d
 
 **Quel est le type PHP de la propriété `$emetteur` : un entier ou un objet ?**
 
-> Écris ta réponse ici.
+C'est '?Profil', et c'est un objet.
 
 ### Question 6
 
 **Que deviennent les propriétés `emetteur` et `destinataire` dans la table `coeur` ? Que se passe-t-il pour les cœurs d'un profil supprimé ?**
 
-> Écris ta réponse ici.
+Dans coeur, emetteur et destinataire sont devenues les clés étrangères emetteur_id et destinataire_id. L’index c'est coeur_unique, (empêche d’enregistrer deux fois le même cœur entre un même émetteur et un même destinataire). Vu qu'on a ajouté onDelete: 'CASCADE', si un profil est supprimé définitivement, tous les cœurs où il est émetteur ou destinataire sont aussi supprimés automatiquement.
 
 ### Question 10
 
