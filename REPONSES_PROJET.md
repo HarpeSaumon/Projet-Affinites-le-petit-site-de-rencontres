@@ -35,7 +35,7 @@ Dans coeur, emetteur et destinataire sont devenues les clés étrangères emette
 
 **Que compare Doctrine lorsque `findOneBy()` reçoit des objets `Profil` pour une relation ?**
 
-> Écris ta réponse ici.
+findOneBy() compare les id des objets Profil avec les colonnes emetteur_id et destinataire_id de la table coeur ce qui permet de vérifier si un cœur existe entre les 2 profils.
 
 ### Question 11
 
