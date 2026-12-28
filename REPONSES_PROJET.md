@@ -61,7 +61,7 @@ Apres le test, la page « Mes cœurs » a exécuté 5 requêtes SQL. Ce nombre p
 
 **Pourquoi faut-il vérifier côté serveur que le cœur appartient au profil courant, même si le bouton n'apparaît que pour ses propres cœurs ?**
 
-> Écris ta réponse ici.
+Il faut vérifier côté serveur que le profil courant est bien l’émetteur du cœur parce que masquer le bouton dans la page ne suffit pas à protéger entièrement, un user pourrait envoyer une requête directement pour tenter de retirer un cœur envoyé par quelqu’un d’autre c'est ce que la vérif empêche de faire. 
 
 ## Partie 4 - Découvrir des profils
 
