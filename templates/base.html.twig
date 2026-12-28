@@ -37,6 +37,7 @@
                 {% set routeCourante = app.request.attributes.get('_route') %}
                 <ul class="navbar-links">
                     <li><a href="{{ path('profil_index') }}" class="{{ routeCourante starts with 'profil_' ? 'active' : '' }}">Profils</a></li>
+                    <li><a href="{{ path('profil_decouvrir') }}" class="{{ routeCourante == 'profil_decouvrir' ? 'active' : '' }}">Découvrir</a></li>
                     {% if app.session.get('profil_id') %}
                         <li><a href="{{ path('coeur_mes_coeurs') }}" class="{{ routeCourante == 'coeur_mes_coeurs' ? 'active' : '' }}">Mes cœurs</a></li>
                     {% endif %}

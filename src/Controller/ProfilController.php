@@ -136,6 +136,51 @@ class ProfilController extends AbstractController
         return $this->renderFormulaire('Modifier le profil', $valeurs, $erreurs, 'profil_modifier', ['id' => $id], $tokenId);
     }
 
+    #[Route('/decouvrir', name: 'profil_decouvrir', methods: ['GET'])]
+    public function decouvrir(Request $request, ProfilRepository $repo, CoeurRepository $coeurRepo): Response
+    {
+        if (!$this->profilCourant($request, $repo)) {
+            $this->addFlash('success', "Choisissez d'abord un profil.");
+
+            return $this->redirectToRoute('demo_connexion');
+        }else{
+            $moi = $this->profilCourant($request, $repo);
+            $criteres = [
+                'ville' => trim($request->query->getString('ville')),
+                'ageMin' => trim($request->query->getString('ageMin')),
+                'ageMax' => trim($request->query->getString('ageMax')),
+            ];
+
+            if (ctype_digit($criteres['ageMin'])) {
+                $ageMin = (int)$criteres['ageMin'];
+            }else {
+                $ageMin = null;
+            }
+
+            if (ctype_digit($criteres['ageMax'])) {
+                $ageMax = (int)$criteres['ageMax'];
+            }else {
+                $ageMax = null;
+            }
+
+            $profils = [];
+            if ($ageMin !== null && $ageMax !== null && $ageMin > $ageMax) {
+                $this->addFlash('success', "L'âge minimum ne peut pas être supérieur à l'âge maximum.");
+            }else{
+                $exclus = [$moi->getId()];
+                foreach ($coeurRepo->findBy(['emetteur' => $moi]) as $coeur) {
+                    $exclus[] = $coeur->getDestinataire()->getId();
+                }
+                $profils = $repo->decouvrir($exclus, $criteres['ville'], $ageMin, $ageMax);
+            }
+
+            return $this->render('profil/decouvrir.html.twig', [
+                'criteres' => $criteres,
+                'profils' => $profils,
+            ]);
+        }
+    }
+
     /** @return array{pseudo: string, dateNaissance: string, ville: string, description: string} */
     private function recupererValeurs(Request $request): array
     {

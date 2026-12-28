@@ -69,13 +69,13 @@ Il faut vérifier côté serveur que le profil courant est bien l’émetteur du
 
 **Pourquoi la liste d'exclusion n'est-elle jamais vide et en quoi cela est-il utile avec `NOT IN` ?**
 
-> Écris ta réponse ici.
+Elle n'est jamais vide car elle contient tjr au moins l'id du profil courant et ca sert car comme ca NOT IN a toujours une valur a placer dans la liste pour eviter de gerer le cas de la lise vide pour NOT IN
 
 ### Question 5
 
 **Pourquoi ne peut-on pas écrire `p.age` dans la requête alors que `profil.age` fonctionne dans Twig ?**
 
-> Écris ta réponse ici.
+On ne peut pas ecrire p.age car l'age n'est pas une colonne dans la base (calculé par getAge()). Dans twig, profil.age fonctionne car twig appelle automatiquement getAge().
 
 ## Partie 5 - Finitions Twig et statistiques
 
