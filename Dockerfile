@@ -1,9 +1,19 @@
+# Utiliser l'image PHP 8.1-FPM comme base
 FROM php:8.1-fpm
 
-RUN apt-get update && apt-get install -y curl git unzip \
-    && rm -rf /var/lib/apt/lists/* \
-    && docker-php-ext-install pdo_mysql
+# Installer les dépendances nécessaires
+RUN apt-get update && apt-get install -y \
+    curl \
+    git \
+    unzip \
+    && rm -rf /var/lib/apt/lists/*
 
-COPY --from=composer:2 /usr/bin/composer /usr/local/bin/composer
+# Installer Symfony CLI
+RUN curl -sS https://get.symfony.com/cli/installer | bash && \
+    mv ~/.symfony*/bin/symfony /usr/local/bin/symfony
 
-WORKDIR /var/www
+# Installer Composer
+RUN curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer
+
+# Installer les extensions PHP nécessaires à MySQL
+RUN docker-php-ext-install pdo_mysql
