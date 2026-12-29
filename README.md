@@ -5,28 +5,20 @@ Prototype local de site de rencontres réalisé avec Symfony, Twig et Doctrine. 
 ## Prérequis et lancement
 
 - Docker Desktop et Docker Compose.
-- Les fichiers `docker-compose.yml`, `Dockerfile` et `nginx.conf` de l'environnement fourni pour le TP.
+- Les ports locaux 8000 et 8081 disponibles.
 
-**Attention :** dans l'organisation actuelle, ces trois fichiers Docker se trouvent dans le dossier parent d'`apptuteur` et ne sont donc pas inclus dans ce dépôt Git. Pour utiliser les commandes ci-dessous, les placer avec le projet selon cette structure :
+Depuis la racine du dépôt cloné, démarrer les conteneurs :
 
-```text
-ressources/
-├── docker-compose.yml
-├── Dockerfile
-├── nginx.conf
-└── apptuteur/             # contenu de ce dépôt
-```
-
-Depuis `ressources`, démarrer les conteneurs :
+Si l'ancien environnement du TP utilise déjà les ports 8000 et 8081, l'arrêter d'abord depuis son dossier avec `docker compose down` (sans `-v`). Le nouvel environnement utilise un volume distinct : il démarre donc avec une base séparée, sans effacer l'ancienne.
 
 ```bash
 docker compose up -d --build
 docker compose exec app bash
-cd /var/www/apptuteur
+cd /var/www
 composer install
 ```
 
-Créer `apptuteur/.env.local`, qui n'est pas versionné, avec la connexion correspondant au service MySQL fourni :
+Créer `.env.local` à la racine du dépôt, qui n'est pas versionné, avec la connexion correspondant au service MySQL :
 
 ```dotenv
 DATABASE_URL="mysql://user:password@db:3306/symfony_db?charset=utf8mb4"
@@ -48,7 +40,7 @@ La commande de chargement peut être relancée : elle ignore les pseudos déjà 
 - Statistiques : http://localhost:8000/statistiques
 - phpMyAdmin : http://localhost:8081 — utilisateur `user`, mot de passe `password`, base `symfony_db` dans l'environnement fourni.
 
-Pour arrêter les conteneurs, sortir du shell avec `exit`, puis, depuis `ressources` :
+Pour arrêter les conteneurs, sortir du shell avec `exit`, puis, depuis la racine du dépôt :
 
 ```bash
 docker compose down
