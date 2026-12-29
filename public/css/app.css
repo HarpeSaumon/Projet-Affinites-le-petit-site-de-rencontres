@@ -365,7 +365,7 @@ body > main > h1 {
 .error-box { color: #7b1e33; border: 1px solid #efbdc8; background: #fff0f3; }
 .empty-state { padding: 1rem; color: var(--muted); }
 .site-footer { max-width: 64rem; margin: 2rem auto 0; color: var(--muted); }
-.navbar-links a.active { background: rgb(255 255 255 / 18%); box-shadow: inset 0 -2px 0 white; }
+.navbar-links a.actif { background: rgb(255 255 255 / 18%); box-shadow: inset 0 -2px 0 white; }
 .inline-choice { margin-right: 1rem; }
 @media (max-width: 700px) { .filter-form { align-items: stretch; flex-direction: column; } .tuteurs-table { min-width: 52rem; } }
 

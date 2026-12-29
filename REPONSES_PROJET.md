@@ -79,11 +79,11 @@ On ne peut pas ecrire p.age car l'age n'est pas une colonne dans la base (calcul
 
 ## Partie 5 - Finitions Twig et statistiques
 
-### Question 4
+### Question 8
 
 **Pourquoi peut-on écrire `ligne.ville` dans Twig alors que les résultats sont des tableaux et non des objets ?**
 
-> Écris ta réponse ici.
+On peut ecrire ligne.ville car dans twig "." sert a acceder a une clé de tableau mais aussi on peut l’utiliser pour accéder à une propriété ou à un getter d’objet, "." ne sert pas que pour les objets. ICi ville est une clé du tableau renvoyé par Doctrine.
 
 ## Question finale
 
