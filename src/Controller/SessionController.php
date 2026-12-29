@@ -9,6 +9,7 @@ use Symfony\Component\Routing\Attribute\Route;
 
 class SessionController extends AbstractController
 {
+    // Propose les profils actifs pour simuler une connexion.
     #[Route('/demo/connexion', name: 'demo_connexion', methods: ['GET'])]
     public function connexion(ProfilRepository $repos): Response
     {
@@ -25,6 +26,7 @@ class SessionController extends AbstractController
         if (!$profil || !$profil->isActif()) {
         throw $this->createNotFoundException('Profil introuvable');
         }
+        // Conserve l'identifiant et le pseudo du profil choisi en session.
         $session = $request->getSession();
         $session->set('profil_id', $profil->getId());
         $session->set('profil_pseudo', $profil->getPseudo());
@@ -32,6 +34,7 @@ class SessionController extends AbstractController
         return $this->redirectToRoute('profil_index');
     }
 
+    // Retire les informations du profil choisi après vérification du jeton.
     #[Route('/demo/deconnexion', name: 'demo_deconnexion', methods: ['POST'])]
     public function deconnexion(Request $request): Response
     {

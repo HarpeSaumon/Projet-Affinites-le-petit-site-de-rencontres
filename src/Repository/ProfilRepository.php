@@ -42,6 +42,7 @@ class ProfilRepository extends ServiceEntityRepository
     //        ;
     //    }
     /** @return Profil[] */
+    // Recherche les profils actifs selon la ville et une partie du pseudo.
     public function rechercher(string $ville, string $pseudo): array
     {
         $qb = $this->createQueryBuilder('p')
@@ -63,6 +64,7 @@ class ProfilRepository extends ServiceEntityRepository
     }
 
     /** @return Profil[] */
+    // Filtre les profils à découvrir en excluant les identifiants fournis.
     public function decouvrir(array $exclus, string $ville, ?int $ageMin, ?int $ageMax): array
     {
         $aujourdhui = new \DateTimeImmutable('today');
@@ -91,6 +93,7 @@ class ProfilRepository extends ServiceEntityRepository
         return $qb->getQuery()->getResult();
     }
 
+    // Compte les profils actifs pour chaque ville.
     public function compterParVille(): array
     {
         return $this->createQueryBuilder('p')

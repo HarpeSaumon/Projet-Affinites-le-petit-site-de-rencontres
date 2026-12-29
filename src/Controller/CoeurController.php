@@ -12,6 +12,7 @@ use Symfony\Component\Routing\Attribute\Route;
 
 class CoeurController extends AbstractController
 {
+    // Envoie un cœur après vérification du profil, du jeton et des doublons.
     #[Route('/profils/{id<\d+>}/coeur', name: 'coeur_envoyer', methods: ['POST'])]
     public function envoyer(int $id, Request $request, EntityManagerInterface $em, ProfilRepository $repo, CoeurRepository $coeurRepo): Response
     {
@@ -47,6 +48,7 @@ class CoeurController extends AbstractController
             ->setEmetteur($moi)
             ->setDestinataire($cible);
 
+        // Enregistre le cœur, puis cherche si le cœur inverse existe.
         $em->persist($coeur);
         $em->flush();
 
@@ -59,6 +61,7 @@ class CoeurController extends AbstractController
         return $this->redirectToRoute('profil_show', ['id' => $cible->getId()]);
     }
 
+    // Affiche les cœurs envoyés, reçus et les matchs du profil courant.
     #[Route('/mes-coeurs', name: 'coeur_mes_coeurs', methods: ['GET'])]
     public function mesCoeurs(Request $request, ProfilRepository $repo, CoeurRepository $coeurRepo): Response
     {
@@ -79,6 +82,7 @@ class CoeurController extends AbstractController
         }
     }
 
+    // Seul le profil qui a envoyé le cœur peut le retirer.
     #[Route('/coeurs/{id<\d+>}/retirer', name: 'coeur_retirer', methods: ['POST'])]
     public function retirer(int $id, Request $request, EntityManagerInterface $em, ProfilRepository $repo, CoeurRepository $coeurRepo): Response
     {
@@ -108,6 +112,7 @@ class CoeurController extends AbstractController
         return $this->redirectToRoute('coeur_mes_coeurs');
     }
 
+    // Recharge le profil stocké en session et vérifie qu'il est actif.
     private function profilCourant(Request $request, ProfilRepository $repo): ?Profil
     {
         $id = $request->getSession()->get('profil_id');

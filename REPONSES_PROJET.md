@@ -2,9 +2,15 @@
 
 Ce fichier rassemble les réponses aux questions de réflexion du sujet.
 
-# Informations :
+# Informations concernant l'IA :
 
-J'ai utilisé de l'ia pour le css. et pour le README et ce même fichier. Pour ce fichier, mes réponses ne sont pas faites avec l'ia, seulement la structure du document. Le readme, lui a été optimisé grâce a l'ia pour assurer une comréhension pour l'installation du projet. 
+- J'ai utilisé de l'ia pour le css, rien de très fou, juste du css "basique" afin que le site soit plus intuitif. 
+
+- J'ai aussi utilisé l'IA pour le README et ce même fichier. 
+Pour ce fichier, mes réponses ne sont pas faites avec l'ia, seulement la structure du document. 
+Le readme, lui a été optimisé grâce a l'ia pour assurer une comréhension pour l'installation du projet. 
+
+-Les commentaires ont entièrement été faits avec l'IA, cependant, j'ai regardé chaque commentaire ajouté afin de vérifier s'il était utile et s'il etait facile a comprendre
 
 
 ## Partie 1 - Le profil courant

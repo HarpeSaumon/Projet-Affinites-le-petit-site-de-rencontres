@@ -13,6 +13,7 @@ use Symfony\Component\Routing\Attribute\Route;
 
 class ProfilController extends AbstractController
 {
+    // Liste les profils actifs selon les critères de recherche.
     #[Route('/profils', name: 'profil_index', methods: ['GET'])]
     public function index(Request $request, ProfilRepository $repo): Response
     {
@@ -27,6 +28,7 @@ class ProfilController extends AbstractController
         ]);
     }
 
+    // Affiche le formulaire puis enregistre un nouveau profil valide.
     #[Route('/profils/nouveau', name: 'profil_nouveau', methods: ['GET', 'POST'])]
     public function nouveau(Request $request, ProfilRepository $repo, EntityManagerInterface $em): Response
     {
@@ -60,6 +62,7 @@ class ProfilController extends AbstractController
         return $this->renderFormulaire('Nouveau profil', $valeurs, $erreurs, 'profil_nouveau', [], 'profil_nouveau');
     }
 
+    // Affiche une fiche et l'état des cœurs entre les deux profils.
     #[Route('/profils/{id<\d+>}', name: 'profil_show', methods: ['GET'])]
     public function show(int $id, ProfilRepository $repo, Request $request, CoeurRepository $coeurRepo): Response
     {
@@ -91,6 +94,7 @@ class ProfilController extends AbstractController
         ]);
     }
 
+    // Autorise la modification uniquement pour le profil sélectionné.
     #[Route('/profils/{id<\d+>}/modifier', name: 'profil_modifier', methods: ['GET', 'POST'])]
     public function modifier(int $id, Request $request, ProfilRepository $repo, EntityManagerInterface $em): Response
     {
@@ -141,6 +145,7 @@ class ProfilController extends AbstractController
         return $this->renderFormulaire('Modifier le profil', $valeurs, $erreurs, 'profil_modifier', ['id' => $id], $tokenId);
     }
 
+    // Recherche des profils actifs selon la ville et les âges demandés.
     #[Route('/decouvrir', name: 'profil_decouvrir', methods: ['GET'])]
     public function decouvrir(Request $request, ProfilRepository $repo, CoeurRepository $coeurRepo): Response
     {
@@ -172,6 +177,7 @@ class ProfilController extends AbstractController
             if ($ageMin !== null && $ageMax !== null && $ageMin > $ageMax) {
                 $this->addFlash('success', "L'âge minimum ne peut pas être supérieur à l'âge maximum.");
             }else{
+                // Exclut son propre profil et les destinataires des cœurs déjà envoyés.
                 $exclus = [$moi->getId()];
                 foreach ($coeurRepo->findBy(['emetteur' => $moi]) as $coeur) {
                     $exclus[] = $coeur->getDestinataire()->getId();
@@ -187,6 +193,7 @@ class ProfilController extends AbstractController
     }
 
     /** @return array{pseudo: string, dateNaissance: string, ville: string, description: string} */
+    // Récupère les champs du formulaire en retirant les espaces autour.
     private function recupererValeurs(Request $request): array
     {
         return [
@@ -198,6 +205,7 @@ class ProfilController extends AbstractController
     }
 
     /** @return array{0: ?\DateTimeImmutable, 1: list<string>} */
+    // Vérifie les champs, la majorité et la disponibilité du pseudo.
     private function valider(array $valeurs, ProfilRepository $repo, ?Profil $profilEnCours = null): array
     {
         $erreurs = [];

@@ -1,3 +1,4 @@
+{# Le jeton protège l'envoi du cœur au profil affiché. #}
 <form method="post" action="{{ path('coeur_envoyer', {id: profil.id}) }}">
     <input type="hidden" name="_token"
         value="{{ csrf_token('coeur_envoyer_' ~ profil.id) }}">

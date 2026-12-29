@@ -5,6 +5,7 @@
 {% block body %}
     <h1>Mes cœurs</h1>
 
+{# Un cœur envoyé affiche son destinataire et peut être retiré. #}
 <h2> Cœurs envoyés </h2>
 {% for coeur in envoyes %}
     {% include 'profil/_carte.html.twig' with {profil: coeur.destinataire} %}
@@ -17,6 +18,7 @@
     <p>Vous n'avez encore envoyé aucun cœur.</p>
 {% endfor %}
 
+{# Un cœur reçu affiche son émetteur. #}
 <h2> Cœurs reçus </h2>
 {% for coeur in recus %}
     {% include 'profil/_carte.html.twig' with {profil: coeur.emetteur} %}
@@ -25,6 +27,7 @@
     <p>Vous n'avez encore recu aucun cœur.</p>
 {% endfor %}
 
+{# Les matchs sont les cœurs envoyés pour lesquels un cœur inverse existe. #}
 <h2> Matchs ! </h2>
 {% for coeur in matchs %}
     {% include 'profil/_carte.html.twig' with {profil: coeur.destinataire} %}

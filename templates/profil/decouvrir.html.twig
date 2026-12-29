@@ -6,6 +6,7 @@
     <section class="page-content">
         <h1>Découvrir des profils</h1>
 
+        {# Les critères GET restent visibles après la recherche. #}
         <form method="get" action="{{ path('profil_decouvrir')}}">
             <label> 
                 Ville 
@@ -22,6 +23,7 @@
             <button type="submit">Rechercher</button>
         </form>
 
+        {# Chaque résultat réutilise la carte et le bouton d'envoi. #}
         {% for profil in profils %}
             {{ include('profil/_carte.html.twig', {profil: profil}) }}
             {{ include('profil/_bouton_coeur.html.twig', {profil: profil}) }}

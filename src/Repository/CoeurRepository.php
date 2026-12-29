@@ -17,6 +17,7 @@ class CoeurRepository extends ServiceEntityRepository
         parent::__construct($registry, Coeur::class);
     }
     
+    // Associe chaque cœur envoyé à un éventuel cœur reçu en retour.
     /** @return Coeur[] */
     public function findMatchs(Profil $moi): array
     {
@@ -29,6 +30,7 @@ class CoeurRepository extends ServiceEntityRepository
         ->getQuery()
         ->getResult();
     }
+    // Compte les cœurs reçus par profil et conserve les premiers du classement.
     public function lesPlusAimes(int $limite = 3): array
     {
         return $this->createQueryBuilder('c')

@@ -9,6 +9,7 @@ use App\Repository\CoeurRepository;
 
 class StatistiqueController extends AbstractController
 {
+    // Rassemble les compteurs et les classements pour la page de statistiques.
     #[Route('/statistiques', name: 'stats_index', methods: ['GET'])]
     public function index(ProfilRepository $profilRepo, CoeurRepository $coeurRepo): Response
     {

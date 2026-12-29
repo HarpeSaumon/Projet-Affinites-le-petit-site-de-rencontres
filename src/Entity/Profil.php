@@ -6,6 +6,7 @@ use App\Repository\ProfilRepository;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
+// Doctrine associe chaque profil à une ligne de la table profil.
 #[ORM\Entity(repositoryClass: ProfilRepository::class)]
 class Profil
 {
@@ -115,6 +116,7 @@ class Profil
         $this->actif = true;
     }
 
+    // L'âge est calculé à partir de la date de naissance, sans être stocké.
     public function getAge(): int
     {
         return $this->dateNaissance->diff(new \DateTimeImmutable())->y;

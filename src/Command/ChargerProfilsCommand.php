@@ -38,6 +38,7 @@ class ChargerProfilsCommand extends Command
         ["Cuisine35", "1998-10-11", "Rennes", "Cuisine et cinéma."],
 
         ];
+        // Ne recrée pas un profil dont le pseudo existe déjà.
         $repo = $this->em->getRepository(Profil::class);
         foreach ($donnees as [$pseudo, $date, $ville, $description]) {
             if ($repo->findOneBy(["pseudo" => $pseudo])) {
