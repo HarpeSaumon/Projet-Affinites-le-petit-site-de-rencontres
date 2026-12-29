@@ -7,20 +7,18 @@ Prototype local de site de rencontres réalisé avec Symfony, Twig et Doctrine. 
 - Docker Desktop et Docker Compose.
 - Les ports locaux 8000 et 8081 disponibles.
 
-Les instructions ci-dessous concernent la configuration Docker alternative située dans `apptuteur/`. Pour utiliser l'environnement fourni à la racine du dépôt `ressources`, suivre le [README à la racine](../README.md).
+Les fichiers Docker se trouvent à la racine du dépôt `ressources`. Les instructions sont aussi disponibles dans le [README à la racine](../README.md).
 
-Depuis le dossier `apptuteur`, démarrer les conteneurs :
-
-Si l'ancien environnement du TP utilise déjà les ports 8000 et 8081, l'arrêter d'abord depuis son dossier avec `docker compose down` (sans `-v`). Le nouvel environnement utilise un volume distinct : il démarre donc avec une base séparée, sans effacer l'ancienne.
+Depuis la racine `ressources`, démarrer les conteneurs :
 
 ```bash
 docker compose up -d --build
 docker compose exec app bash
-cd /var/www
+cd /var/www/apptuteur
 composer install
 ```
 
-Créer `.env.local` à la racine du dépôt, qui n'est pas versionné, avec la connexion correspondant au service MySQL :
+Créer `apptuteur/.env.local`, qui n'est pas versionné, avec la connexion correspondant au service MySQL :
 
 ```dotenv
 DATABASE_URL="mysql://user:password@db:3306/symfony_db?charset=utf8mb4"
