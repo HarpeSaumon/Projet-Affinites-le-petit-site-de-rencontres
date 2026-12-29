@@ -2,6 +2,11 @@
 
 Ce fichier rassemble les réponses aux questions de réflexion du sujet.
 
+# Informations :
+
+J'ai utilisé de l'ia pour le css. et pour le README et ce même fichier. Pour ce fichier, mes réponses ne sont pas faites avec l'ia, seulement la structure du document. Le readme, lui a été optimisé grâce a l'ia pour assurer une comréhension pour l'installation du projet. 
+
+
 ## Partie 1 - Le profil courant
 
 ### Question 5
@@ -85,8 +90,3 @@ On ne peut pas ecrire p.age car l'age n'est pas une colonne dans la base (calcul
 
 On peut ecrire ligne.ville car dans twig "." sert a acceder a une clé de tableau mais aussi on peut l’utiliser pour accéder à une propriété ou à un getter d’objet, "." ne sert pas que pour les objets. ICi ville est une clé du tableau renvoyé par Doctrine.
 
-## Question finale
-
-**Quel problème pose la duplication de `profilCourant()` dans plusieurs contrôleurs ? Comment un service pourrait-il aider ?**
-
-> Écris ta réponse ici.

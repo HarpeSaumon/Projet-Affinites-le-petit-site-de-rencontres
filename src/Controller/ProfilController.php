@@ -100,6 +100,11 @@ class ProfilController extends AbstractController
             throw $this->createNotFoundException('Profil introuvable.');
         }
 
+        $moi = $this->profilCourant($request, $repo);
+        if (!$moi || $moi->getId() !== $profil->getId()) {
+            throw $this->createAccessDeniedException('Vous pouvez uniquement modifier votre propre profil.');
+        }
+
         $tokenId = 'profil_modifier_' . $id;
 
         if ($request->isMethod('POST')) {
