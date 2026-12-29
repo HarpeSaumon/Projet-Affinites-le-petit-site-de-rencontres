@@ -26,8 +26,20 @@
         {% endif %}
 
         {# Propose l'envoi uniquement si aucun cœur n'a déjà été envoyé. #}
-        {% if moi and moi.id != profil.id and not match and not envoye %}
+        {% if moi and moi.id != profil.id and not match and not envoye and not envoiBloque %}
         {% include 'profil/_bouton_coeur.html.twig' %}
+        {% endif %}
+
+        {# Le blocage ne concerne qu'un autre profil et utilise un jeton CSRF. #}
+        {% if moi and moi.id != profil.id %}
+            {% if bloqueParMoi %}
+                <p>Vous avez bloqué ce profil.</p>
+            {% else %}
+                <form method="post" action="{{ path('profil_bloquer', {id: profil.id}) }}">
+                    <input type="hidden" name="_token" value="{{ csrf_token('profil_bloquer_' ~ profil.id) }}">
+                    <button type="submit">Bloquer ce profil</button>
+                </form>
+            {% endif %}
         {% endif %}
 
     </section>

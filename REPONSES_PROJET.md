@@ -96,3 +96,9 @@ On ne peut pas ecrire p.age car l'age n'est pas une colonne dans la base (calcul
 
 On peut ecrire ligne.ville car dans twig "." sert a acceder a une clé de tableau mais aussi on peut l’utiliser pour accéder à une propriété ou à un getter d’objet, "." ne sert pas que pour les objets. ICi ville est une clé du tableau renvoyé par Doctrine.
 
+## Pour aller plus loin 
+
+### Question de réflexion
+
+La duplication de profilCourant() nous force à  garder plusieurs copies qui peuvent devenir différentes. Un service injecté dans les contrôleurs permettrait de centraliser cette logique dans une seule classe. La règle autorisant les messages uniquement entre matchs pourrait être placée dans un service de messagerie, qui vérifierait l’existence du match avant d’enregistrer un message.
+

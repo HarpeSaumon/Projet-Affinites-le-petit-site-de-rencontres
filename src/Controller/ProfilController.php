@@ -3,6 +3,8 @@
 namespace App\Controller;
 
 use App\Entity\Profil;
+use App\Entity\Blocage;
+use App\Repository\BlocageRepository;
 use App\Repository\ProfilRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use App\Repository\CoeurRepository;
@@ -64,7 +66,7 @@ class ProfilController extends AbstractController
 
     // Affiche une fiche et l'état des cœurs entre les deux profils.
     #[Route('/profils/{id<\d+>}', name: 'profil_show', methods: ['GET'])]
-    public function show(int $id, ProfilRepository $repo, Request $request, CoeurRepository $coeurRepo): Response
+    public function show(int $id, ProfilRepository $repo, Request $request, CoeurRepository $coeurRepo, BlocageRepository $blocageRepo): Response
     {
         $profil = $repo->find($id);
         
@@ -74,6 +76,9 @@ class ProfilController extends AbstractController
         }
 
         $moi = $this->profilCourant($request, $repo);
+        // Les deux sens sont vérifiés avant de proposer l'envoi d'un cœur.
+        $bloqueParMoi = $moi && $blocageRepo->findOneBy(['bloqueur' => $moi, 'bloque' => $profil]) !== null;
+        $envoiBloque = $moi && ($bloqueParMoi || $blocageRepo->findOneBy(['bloqueur' => $profil, 'bloque' => $moi]) !== null);
 
         $envoye = false;
         $recu = false;
@@ -91,6 +96,8 @@ class ProfilController extends AbstractController
             'envoye' => $envoye,
             'recu' => $recu,
             'match' => $match,
+            'bloqueParMoi' => $bloqueParMoi,
+            'envoiBloque' => $envoiBloque,
         ]);
     }
 
@@ -147,7 +154,7 @@ class ProfilController extends AbstractController
 
     // Recherche des profils actifs selon la ville et les âges demandés.
     #[Route('/decouvrir', name: 'profil_decouvrir', methods: ['GET'])]
-    public function decouvrir(Request $request, ProfilRepository $repo, CoeurRepository $coeurRepo): Response
+    public function decouvrir(Request $request, ProfilRepository $repo, CoeurRepository $coeurRepo, BlocageRepository $blocageRepo): Response
     {
         if (!$this->profilCourant($request, $repo)) {
             $this->addFlash('success', "Choisissez d'abord un profil.");
@@ -182,6 +189,13 @@ class ProfilController extends AbstractController
                 foreach ($coeurRepo->findBy(['emetteur' => $moi]) as $coeur) {
                     $exclus[] = $coeur->getDestinataire()->getId();
                 }
+                // Cache les profils bloqués ainsi que ceux qui m'ont bloqué.
+                foreach ($blocageRepo->findBy(['bloqueur' => $moi]) as $blocage) {
+                    $exclus[] = $blocage->getBloque()->getId();
+                }
+                foreach ($blocageRepo->findBy(['bloque' => $moi]) as $blocage) {
+                    $exclus[] = $blocage->getBloqueur()->getId();
+                }
                 $profils = $repo->decouvrir($exclus, $criteres['ville'], $ageMin, $ageMax);
             }
 
@@ -190,6 +204,34 @@ class ProfilController extends AbstractController
                 'profils' => $profils,
             ]);
         }
+    }
+
+    // Bloquer est une action POST protégée par un jeton propre au profil ciblé.
+    #[Route('/profils/{id<\d+>}/bloquer', name: 'profil_bloquer', methods: ['POST'])]
+    public function bloquer(int $id, Request $request, ProfilRepository $repo, BlocageRepository $blocageRepo, EntityManagerInterface $em): Response
+    {
+        if (!$this->isCsrfTokenValid('profil_bloquer_' . $id, $request->request->getString('_token'))) {
+            throw $this->createAccessDeniedException('Jeton CSRF invalide.');
+        }
+        $moi = $this->profilCourant($request, $repo);
+        if (!$moi) {
+            $this->addFlash('success', "Choisissez d'abord un profil.");
+            return $this->redirectToRoute('demo_connexion');
+        }
+        $cible = $repo->find($id);
+        if (!$cible || !$cible->isActif()) {
+            throw $this->createNotFoundException('Profil introuvable.');
+        }
+        if ($moi->getId() === $cible->getId()) {
+            throw $this->createAccessDeniedException('Vous ne pouvez pas vous bloquer vous-même.');
+        }
+        if (!$blocageRepo->findOneBy(['bloqueur' => $moi, 'bloque' => $cible])) {
+            $blocage = (new Blocage())->setBloqueur($moi)->setBloque($cible);
+            $em->persist($blocage);
+            $em->flush();
+        }
+        $this->addFlash('success', 'Profil bloqué.');
+        return $this->redirectToRoute('profil_show', ['id' => $id]);
     }
 
     /** @return array{pseudo: string, dateNaissance: string, ville: string, description: string} */

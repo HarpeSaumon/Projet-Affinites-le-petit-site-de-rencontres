@@ -90,6 +90,9 @@ php bin/console debug:router
 
 ## Limites et vérifications
 
-L'application est un prototype local : il n'y a pas de véritables comptes ni de contrôle d'identité. Le sélecteur de profil ne constitue pas une protection d'accès. Les données de démonstration sont fictives et concernent des personnes majeures.
+L'application est un prototype local : il n'y a pas de véritables comptes ni de contrôle d'identité. Le sélecteur de profil ne constitue pas une protection d'accès. Les données de démonstration sont fictives et concernent des personnes majeures. 
+
+Concernant les difficulés et les choix, j'ai passé beaucoup de temps dessus car compliqué de comprendre certains thèmes. 
+J'ai essayé de faire les exercices de pour aller plus loin, bloquer un profil restait dans la continuité des choses (coeur et profil), il n'a pas été trop difficile à réaliser (sans être facile non plus..),cependant, la 2 m'a posé difficulté a comprendre même avec de l'aide de la syntaxe sur internet. Comme c'est facultatif et que l'ia est interdite dans le code, après plusieurs essais, j'ai abandonné. Pour la 3, je ne me rappelais plus de comment j'avais fait le tri et j'avais du m'aider de l'ia alors je ne l'ai pas refait 
 
 Les réponses aux questions de réflexion se trouvent dans `REPONSES_PROJET.md`. Le dépôt ne contient pas `vendor/` ni `.env.local` ; les dépendances sont restaurées avec Composer.

@@ -40,6 +40,7 @@
                 <ul class="navbar-links">
                     <li><a href="{{ path('profil_index') }}" class="{{ route starts with 'profil_' and route != 'profil_decouvrir' ? 'actif' : '' }}">Profils</a></li>
                     <li><a href="{{ path('profil_decouvrir') }}" class="{{ route == 'profil_decouvrir' ? 'actif' : '' }}">Découvrir</a></li>
+                    <li><a href="{{ path('stats_index') }}" class="{{ route == 'stats_index' ? 'actif' : '' }}">Statistiques</a></li>
                     {% if app.session.get('profil_id') %}
                         <li><a href="{{ path('coeur_mes_coeurs') }}" class="{{ route == 'coeur_mes_coeurs' ? 'actif' : '' }}">Mes cœurs</a></li>
                     {% endif %}

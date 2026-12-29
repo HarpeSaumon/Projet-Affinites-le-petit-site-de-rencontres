@@ -4,6 +4,7 @@ namespace App\Controller;
 use Doctrine\ORM\EntityManagerInterface;
 use App\Entity\Profil;
 use App\Repository\CoeurRepository;
+use App\Repository\BlocageRepository;
 use App\Repository\ProfilRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -14,7 +15,7 @@ class CoeurController extends AbstractController
 {
     // Envoie un cœur après vérification du profil, du jeton et des doublons.
     #[Route('/profils/{id<\d+>}/coeur', name: 'coeur_envoyer', methods: ['POST'])]
-    public function envoyer(int $id, Request $request, EntityManagerInterface $em, ProfilRepository $repo, CoeurRepository $coeurRepo): Response
+    public function envoyer(int $id, Request $request, EntityManagerInterface $em, ProfilRepository $repo, CoeurRepository $coeurRepo, BlocageRepository $blocageRepo): Response
     {
         if (!$this->isCsrfTokenValid('coeur_envoyer_' . $id, $request->request->getString('_token'))) {
            
@@ -36,6 +37,11 @@ class CoeurController extends AbstractController
             $this->addFlash('success', "Vous ne pouvez pas envoyer un cœur à vous-même.");
 
             return $this->redirectToRoute('profil_show', ['id' => $cible->getId()]);
+        }
+
+        // Un blocage dans l'un ou l'autre sens empêche tout nouvel envoi.
+        if ($blocageRepo->findOneBy(['bloqueur' => $cible, 'bloque' => $moi]) || $blocageRepo->findOneBy(['bloqueur' => $moi, 'bloque' => $cible])) {
+            throw $this->createAccessDeniedException('Impossible d’envoyer un cœur à ce profil.');
         }
 
         if ($coeurRepo->findOneBy(['emetteur' => $moi, 'destinataire' => $cible])) {
